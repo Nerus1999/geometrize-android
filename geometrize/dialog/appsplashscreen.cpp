@@ -22,15 +22,21 @@ namespace dialog
 class GeometrizeSplashScreen : public QSplashScreen
 {
 public:
-    GeometrizeSplashScreen() : QSplashScreen{nullptr}, m_progress{0}
+    GeometrizeSplashScreen()
+        : QSplashScreen(static_cast<QWidget*>(nullptr), QPixmap(), Qt::WindowFlags()),
+          m_progress{0}
     {
         setWindowFlags(windowFlags() | Qt::WindowStaysOnTopHint);
         setPixmap(QPixmap(":/logos/splashscreen.png"));
         setCursor(Qt::BusyCursor);
         setState(SplashState::STARTING);
+#if !defined(Q_OS_ANDROID)
         if(const auto mouseScreen = geometrize::common::ui::getFirstScreenContainingCursor()) {
             geometrize::common::ui::centerWidgetOnScreen(*this, *mouseScreen);
         }
+#else
+        showFullScreen();
+#endif
     }
     virtual ~GeometrizeSplashScreen() = default;
 

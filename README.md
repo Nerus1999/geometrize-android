@@ -73,6 +73,18 @@ Geometrize is a Qt app written in C++.
  * Install Python 3.x and add it to your path. The build process includes a few Python scripts for creating resource files.
  * Checkout this repository and all submodules, and build and run [geometrize.pro](https://github.com/Tw1ddle/geometrize/blob/master/geometrize.pro) within Qt Creator.
  
+### Android
+
+The project includes Qt Android package metadata in `android/` and a mobile launch layout. To build a downloadable arm64 APK in GitHub:
+
+ * Open the repository's **Actions** tab and select **Build Android APK**.
+ * Select **Run workflow** and choose the branch to build.
+ * When the run succeeds, download `geometrize-android-arm64-debug` from its **Artifacts** section.
+
+The workflow is manual-only and builds for Android API 35 with a minimum supported API of 23. To build locally with a Qt Android kit and Android SDK/NDK on `PATH`, run `scripts/build_android.sh`.
+
+The Android package ID is `uk.co.samcodes.geometrize`.
+
 If you want to develop or extend Geometrize, look at the [top level repo](https://github.com/Tw1ddle/geometrize-top-level-repo) for a high-level overview of the repositories in the Geometrize project.
 
 ## Notes

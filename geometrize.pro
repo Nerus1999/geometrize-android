@@ -19,6 +19,13 @@ CONFIG += c++17
 # Disable assertions in release builds (for gcc, clang etc builds)
 CONFIG(release, debug|release): DEFINES += NDEBUG
 
+android {
+    ANDROID_PACKAGE_SOURCE_DIR = $$PWD/android
+    ANDROID_TARGET_SDK_VERSION = 35
+    ANDROID_MIN_SDK_VERSION = 23
+    DEFINES += MOBILE_BUILD
+}
+
 # Flag for ChaiScript linking
 # Note that mingw32 builds may not work with the compiled-in stdlib because of a "too many sections error" with Chaiscript
 msvc:QMAKE_CXXFLAGS += -bigobj
