@@ -23,7 +23,7 @@ class GeometrizeSplashScreen : public QSplashScreen
 {
 public:
     GeometrizeSplashScreen()
-        : QSplashScreen(static_cast<QWidget*>(nullptr), QPixmap(), Qt::WindowFlags()),
+        : QSplashScreen(QPixmap(), Qt::WindowFlags()),
           m_progress{0}
     {
         setWindowFlags(windowFlags() | Qt::WindowStaysOnTopHint);
