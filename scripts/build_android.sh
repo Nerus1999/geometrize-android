@@ -39,8 +39,8 @@ mkdir -p "$build_dir"
 cd "$build_dir"
 
 qmake -spec android-clang \
-    -android-abis "$android_abi" \
-    -android-platform "android-$android_api_level" \
+    "ANDROID_ABIS=$android_abi" \
+    "ANDROID_PLATFORM=android-$android_api_level" \
     "$repository_root/geometrize.pro"
 make -j"${BUILD_JOBS:-2}"
 make install INSTALL_ROOT="$build_dir/android-build"
