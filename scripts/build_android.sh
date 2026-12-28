@@ -5,8 +5,15 @@ set -euo pipefail
 : "${ANDROID_NDK_ROOT:?ANDROID_NDK_ROOT must point to the Android NDK.}"
 : "${JAVA_HOME:?JAVA_HOME must point to a JDK.}"
 
-if [[ -n "${QT_HOST_PATH:-}" && -d "$QT_HOST_PATH/lib" ]]; then
-    export LD_LIBRARY_PATH="$QT_HOST_PATH/lib${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
+if [[ -n "${QT_HOST_PATH:-}" && -d "$QT_HOST_PATH" ]]; then
+    qt_host_icu_dirs=()
+    mapfile -t qt_host_icu_dirs < <(
+        find "$QT_HOST_PATH" \( -type f -o -type l \) -name 'libicu*.so*' -printf '%h\n' | sort -u
+    )
+    for library_dir in "${qt_host_icu_dirs[@]}"; do
+        LD_LIBRARY_PATH="$library_dir${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
+    done
+    export LD_LIBRARY_PATH
 fi
 
 if ! command -v qmake >/dev/null 2>&1; then
