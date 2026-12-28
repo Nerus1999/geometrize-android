@@ -5,12 +5,19 @@ set -euo pipefail
 : "${ANDROID_NDK_ROOT:?ANDROID_NDK_ROOT must point to the Android NDK.}"
 : "${JAVA_HOME:?JAVA_HOME must point to a JDK.}"
 
-for tool in qmake androiddeployqt; do
-    if ! command -v "$tool" >/dev/null 2>&1; then
-        echo "$tool was not found in PATH; install and select a Qt Android kit." >&2
-        exit 1
-    fi
-done
+if ! command -v qmake >/dev/null 2>&1; then
+    echo "qmake was not found in PATH; install and select a Qt Android kit." >&2
+    exit 1
+fi
+
+androiddeployqt="$(command -v androiddeployqt || true)"
+if [[ -z "$androiddeployqt" && -n "${QT_HOST_PATH:-}" && -x "$QT_HOST_PATH/bin/androiddeployqt" ]]; then
+    androiddeployqt="$QT_HOST_PATH/bin/androiddeployqt"
+fi
+if [[ -z "$androiddeployqt" ]]; then
+    echo "androiddeployqt was not found in PATH or QT_HOST_PATH/bin." >&2
+    exit 1
+fi
 
 repository_root="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 build_dir="$repository_root/build-android"
@@ -33,7 +40,7 @@ if [[ -z "$deployment_settings" ]]; then
     exit 1
 fi
 
-androiddeployqt \
+"$androiddeployqt" \
     --input "$deployment_settings" \
     --output "$build_dir/android-build" \
     --android-platform "android-$android_api_level" \
