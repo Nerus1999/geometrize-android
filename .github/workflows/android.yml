@@ -47,7 +47,7 @@ jobs:
           host: linux
           target: desktop
           arch: linux_gcc_64
-          archives: icu qtbase
+          archives: icu qtbase qttools
           cache: true
 
       - name: Install Qt for Android
