@@ -4,7 +4,7 @@ buildscript {
         mavenCentral()
     }
     dependencies {
-        classpath 'com.android.tools.build:gradle:8.5.2'
+        classpath 'com.android.tools.build:gradle:8.10.1'
     }
 }
 
@@ -15,17 +15,24 @@ repositories {
     mavenCentral()
 }
 
+dependencies {
+    implementation fileTree(dir: 'libs', include: ['*.jar', '*.aar'])
+    implementation 'androidx.core:core:1.16.0'
+}
+
 android {
-    namespace 'uk.co.samcodes.geometrize'
+    namespace androidPackageName
     compileSdkVersion androidCompileSdkVersion
     buildToolsVersion androidBuildToolsVersion
+    ndkVersion androidNdkVersion
 
     defaultConfig {
-        applicationId 'uk.co.samcodes.geometrize'
-        minSdkVersion androidMinSdkVersion
-        targetSdkVersion androidTargetSdkVersion
+        applicationId androidPackageName
+        minSdkVersion qtMinSdkVersion
+        targetSdkVersion qtTargetSdkVersion
         versionCode 1
         versionName '1.0'
+        ndk.abiFilters = qtTargetAbiList.split(",")
     }
 
     sourceSets {
@@ -39,5 +46,14 @@ android {
             assets.srcDirs = ['assets']
             jniLibs.srcDirs = ['libs']
        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_1_8
+        targetCompatibility JavaVersion.VERSION_1_8
+    }
+
+    aaptOptions {
+        noCompress 'rcc'
     }
 }
