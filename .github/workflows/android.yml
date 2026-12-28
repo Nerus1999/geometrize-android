@@ -9,7 +9,7 @@ permissions:
 jobs:
   build-android:
     name: Build arm64-v8a APK
-    runs-on: ubuntu-22.04
+    runs-on: ubuntu-24.04
     timeout-minutes: 90
     steps:
       - name: Check out repository and submodules
@@ -43,8 +43,8 @@ jobs:
       - name: Install Qt for Android
         uses: jurplel/install-qt-action@v4
         with:
-          version: '6.6.3'
-          host: linux
+          version: '6.9.3'
+          host: all_os
           target: android
           arch: android_arm64_v8a
           archives: qtbase qtsvg
