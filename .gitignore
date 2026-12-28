@@ -36,6 +36,8 @@
 
 # Per-use project config
 *.pro.user
+build/
+build-*/
 
 # Python bytecode
 *.pyc

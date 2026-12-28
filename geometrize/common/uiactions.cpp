@@ -43,9 +43,13 @@ void openLaunchWindow()
 {
     dialog::LaunchWindow* launcher{new dialog::LaunchWindow()};
     launcher->show();
+#if !defined(Q_OS_ANDROID)
     if(const auto mouseScreen = geometrize::common::ui::getFirstScreenContainingCursor()) {
         geometrize::common::ui::centerWidgetOnScreen(*launcher, *mouseScreen);
     }
+#else
+    launcher->showFullScreen();
+#endif
 }
 
 bool isLaunchWindowOpen()

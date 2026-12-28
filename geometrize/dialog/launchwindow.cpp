@@ -37,6 +37,17 @@ public:
         ui->setupUi(q);
         populateUi();
 
+#if defined(Q_OS_ANDROID)
+        q->showFullScreen();
+        q->setMinimumSize(0, 0);
+        q->centralWidget()->setMinimumSize(0, 0);
+        ui->mainContainer->setMinimumSize(0, 0);
+        ui->templateRecentsSplitter->setMinimumSize(0, 0);
+        ui->menuBar->setVisible(false);
+        ui->consoleWidget->setVisible(false);
+        ui->recentsWidget->setVisible(false);
+#endif
+
         // Hide the run script button by default (it's not useful to casual users at the moment, the task queue is better)
         ui->runScriptButton->setHidden(true);
 
