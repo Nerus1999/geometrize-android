@@ -5,6 +5,10 @@ set -euo pipefail
 : "${ANDROID_NDK_ROOT:?ANDROID_NDK_ROOT must point to the Android NDK.}"
 : "${JAVA_HOME:?JAVA_HOME must point to a JDK.}"
 
+if [[ -n "${QT_HOST_PATH:-}" && -d "$QT_HOST_PATH/lib" ]]; then
+    export LD_LIBRARY_PATH="$QT_HOST_PATH/lib${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
+fi
+
 if ! command -v qmake >/dev/null 2>&1; then
     echo "qmake was not found in PATH; install and select a Qt Android kit." >&2
     exit 1
