@@ -49,6 +49,16 @@ jobs:
           archives: qtbase qtsvg
           cache: true
 
+      - name: Install Qt host libraries
+        uses: jurplel/install-qt-action@v4
+        with:
+          version: '6.8.3'
+          target: desktop
+          arch: linux_gcc_64
+          archives: qtbase
+          cache: true
+          set-env: false
+
       - name: Build and package APK
         run: scripts/build_android.sh
         env:
