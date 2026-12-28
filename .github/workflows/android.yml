@@ -43,17 +43,17 @@ jobs:
       - name: Install Qt host tools and ICU runtime
         uses: jurplel/install-qt-action@v4
         with:
-          version: '6.10.2'
+          version: '6.10.1'
           host: linux
           target: desktop
-          arch: gcc_64
+          arch: linux_gcc_64
           archives: icu qtbase
           cache: true
 
       - name: Install Qt for Android
         uses: jurplel/install-qt-action@v4
         with:
-          version: '6.10.2'
+          version: '6.10.1'
           host: all_os
           target: android
           arch: android_arm64_v8a
